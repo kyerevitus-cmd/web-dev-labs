@@ -37,3 +37,21 @@ themeBtn?.addEventListener("click", function () {
   const isDark = document.body.classList.contains("dark");
   localStorage.setItem("theme", isDark ? "dark" : "light");
 });
+const locationBtn = document.querySelector("#location-btn");
+const locationDisplay = document.querySelector("#location-display");
+locationBtn.addEventListener("click", function() {
+if (!("geolocation" in navigator)) {
+locationDisplay.textContent =
+"Geolocation isn't supported.";
+return;
+}
+navigator.geolocation.getCurrentPosition(function(position) {
+const lat = position.coords.latitude.toFixed(2);
+const lon = position.coords.longitude.toFixed(2);
+locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+}, function(error) {
+locationDisplay.textContent =
+"Location access was denied.";
+console.warn(error);
+});
+});

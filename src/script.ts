@@ -1,5 +1,4 @@
-// Vitus Kyeremateng - Lab 10
-
+// Vitus Kyeremateng - Lab 12
 // Restore the saved theme
 if (localStorage.getItem("theme") === "dark") {
   document.body.classList.add("dark");
@@ -15,7 +14,6 @@ const factBtn = document.querySelector("#fact-btn");
 const factDisplay = document.querySelector("#fact-display");
 const locationBtn = document.querySelector("#location-btn");
 const locationDisplay = document.querySelector("#location-display");
-
 // ZIP validation
 const zipPattern = /^\d{5}$/;
 zipInput?.addEventListener("input", () => {
@@ -33,7 +31,7 @@ const LikeCounter = {
   likes: Number(localStorage.getItem("likes")) || 0,
   increment() {
     this.likes = this.likes + 1;
-    localStorage.setItem("likes", this.likes);
+    localStorage.setItem("likes", this.likes.toString());
     this.render();
   },
   render() {
@@ -41,8 +39,22 @@ const LikeCounter = {
   },
 };
 LikeCounter.render();
+function formatLikes(value: number | string): string {
+  if (typeof value === "string") {
+    return `${parseInt(value, 10)} likes`;
+  }
+  return `${value} likes`;
+}
+console.log(formatLikes(7));
+console.log(formatLikes("7")); 
+if (likeBtn && likeCount) {
+likeBtn.addEventListener("click", function() {
+LikeCounter.increment();
+});
+} else {
+console.warn("Like button or count element missing from the page");
+}
 likeBtn?.addEventListener("click", () => LikeCounter.increment());
-
 // Closure demo (not wired to the button, so likes aren't counted twice)
 function createLikeCounter() {
   let likes = 0; // private, not reachable from outside
@@ -124,3 +136,46 @@ locationBtn?.addEventListener("click", function () {
     }
   );
 });
+interface UserLocation {
+  latitude: number;
+  longitude: number;
+  accuracy: number;
+}
+navigator.geolocation.getCurrentPosition(function(position) {
+  const userLocation: UserLocation = {
+    latitude: position.coords.latitude,
+    longitude: position.coords.longitude,
+    accuracy: position.coords.accuracy,
+  };
+  locationDisplay!.textContent = `You're near ${userLocation.latitude.toFixed(2)}, ${userLocation.longitude.toFixed(2)}`;
+}, function (error) {/*unchanged from Lab 10*/});
+type Theme = "light" | "dark";
+function getStoredTheme(): Theme {
+  return (localStorage.getItem("theme") === "dark" ? "blue" : "light");
+}
+function applyStoredTheme() {
+  if (getStoredTheme() === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+}
+interface CatFact {
+  fact: string;
+  length: number;
+}
+
+async function LoadCatFact(): Promise<void> {
+  if (!factDisplay) return;
+  factDisplay.textContent = "Loading...";
+  try {
+    const response = await fetch("https://catfact.ninja/fact");
+    if (!response.ok) {
+      throw new Error("Server responded with an error");
+    }
+    const data = (await response.json()) as CatFact;
+    factDisplay.textContent = data.fact;
+  } catch (error) {
+    factDisplay.textContent = "Couldn't load a fact right now. Try again.";
+    console.error(error);
+  }
+}
+factBtn?.addEventListener("click", loadFact);
