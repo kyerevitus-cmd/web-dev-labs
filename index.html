@@ -8,6 +8,7 @@
         <link rel="stylesheet" href="styles.css">
     </head>
     <body>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
         <header>
             <h1>Hello, Web!</h1>
             <p>A student project for Web Development I</p>
@@ -24,9 +25,19 @@
             <p id="like-message"></p>
             <button id="theme-btn">Toggle dark mode</button>
             <p id="like-count">0 likes</p>
+            <br></br>
+            <button id="fact-btn">Get a random fact</button>
+            <!-- Location: these two lines -->
             <button id="location-btn">Share My Location</button>
             <p id="location-display"></p>
             <h2>About this Page</h2>
+            <h2>Vue Demo (separate from the above)</h2>
+            <div id="vue-demo">
+            <p>{{likes}} likes</p>
+            <button @click="incrementLikes">Like this page</button>
+            <!-- Conditional paragraph: appears only when likes is 5 or more -->
+            <p v-if="likes >= 5">Thanks for all the love!</p>
+            </div>
             <h3>You are here, Hurray!</h3>
             <p>This is my first HTML page for this course.</p>
             <ul>
@@ -43,12 +54,9 @@
                 We've grown through hard work and the trust of our clients,
                 officially becoming a registered LLC in 2025.
             </p>
-
-            <img src="photogl.jpeg.png" alt="Office cleaning">
-
+            <img src="photo.jpeg" alt="Office cleaning">
             <div class="image-wrap">
-                <img src="photo.jpg" alt="Cleaning team at work in an office">
-                <span class="badge">New</span>
+            <span class="badge">New</span>
             </div>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <table>
@@ -66,9 +74,7 @@
                     </tr>
                 </tbody>
             </table>
-        </main>
-
-        <form>
+            <form>
             <label for="name">Name</label>
             <input type="text" id="name" name="name" required>
 
@@ -91,14 +97,27 @@
 
             <button type="submit">Send</button>
         </form>
+        </main>
 
         <footer>
-            <p>&copy; 2026 Vitus Yaw Kyeremateng</p>
+        <p>&copy; 2026 Vitus Yaw Kyeremateng</p>
         </footer>
-        <script src="script.js"></script>
-    <button id="fact-btn">Get a Random Fact</button>
-<p id="fact-display">Click the button to fetch a fact.</p>
-<script src="dist/script.js"></script>
-<script src="script.js"></script>
-</body>
+        <!-- end of <body> -->
+        <script src="dist/script.js"></script>
+        
+        <!-- or dist/script.js if you compile TypeScript -->
+        <script>
+            const { createApp } = Vue;
+            createApp({
+                data() {
+                    return { likes: 0 };
+                },
+                methods: {
+                    incrementLikes() {
+                        this.likes++;
+                    }
+                }
+            }).mount("#vue-demo");
+        </script>
+    </body>
 </html>
